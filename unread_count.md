@@ -1,0 +1,15 @@
+    // Cases to store unread_count (see also the doc-comment to unreadCount):
+## Developer notes: unread_count
+
+In order to still keep around the information about unread messages without storing the local timeline in the cache, `Room::Private::unreadMessages` (exposed via `Room::unreadCount()`) is saved to the cache. Since the cache is saved on an existing or empty timeline but is always read into an empty timeline, one should be careful with the arising room state discrepancy. The possible cases are as follows:
+1. Local timeline empty when saving: restoring as is in all cases
+    1. `unread_count == -1`: "all read"
+    1. `unread_count >= 0`: "at least unread_count unread"
+2. Local timeline non-empty when saving:
+    1. Read marker outside the timeline:
+        1. `unread_count == -1`: invalid case
+        1. `unread_count >= 0`: "at least unread_count unread" (even for 0), restores to state 1ii
+    1. Read marker within the timeline:
+        1. `unread_count == -1`: "all read", restores to state 1i
+        1. `unread_count > 0`: "exactly unread_count unread", restores to state 1ii
+        1. `unread_count == 0`: invalid case
