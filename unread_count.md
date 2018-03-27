@@ -6,9 +6,9 @@ In order to still keep around the information about unread messages without stor
     1. `unread_count >= 0`: "at least unread_count unread"
 2. Local timeline non-empty when saving:
     1. Read marker outside the timeline:
-        1. `unread_count == -1`: invalid case
+        1. `unread_count == -1`: invalid case, should be corrected to `unread_count = 0`
         1. `unread_count >= 0`: "at least unread_count unread" (even for 0), restores to state 1ii
     1. Read marker within the timeline:
         1. `unread_count == -1`: "all read", restores to state 1i
         1. `unread_count > 0`: "exactly unread_count unread", restores to state 1ii
-        1. `unread_count == 0`: invalid case
+        1. `unread_count == 0`: invalid case, should be corrected to `unread_count = -1`
