@@ -1,4 +1,3 @@
-    // Cases to store unread_count (see also the doc-comment to unreadCount):
 ## Developer notes: unread_count
 
 In order to still keep around the information about unread messages without storing the local timeline in the cache, `Room::Private::unreadMessages` (exposed via `Room::unreadCount()`) is saved to the cache. Since the cache is saved on an existing or empty timeline but is always read into an empty timeline, one should be careful with the arising room state discrepancy. The possible cases are as follows:
