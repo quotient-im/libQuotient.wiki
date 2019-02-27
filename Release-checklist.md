@@ -3,7 +3,7 @@ Pre-check:
 - [ ] There are no pending issues in the Roadmap for this release (if there are, move them away or close them)
 - [ ] Check the latest branch/commit:
   - [ ] in the repo
-  - [ ] Travis CI: [![libQMatrixClient@Travis](https://img.shields.io/travis/QMatrixClient/libQMatrixClient/master.svg)](https://travis-ci.org/QMatrixClient/libQMatrixClient/branches);
+  - [ ] Travis CI: [![libQMatrixClient@Travis](https://img.shields.io/travis/QMatrixClient/libqmatrixclient/master.svg)](https://travis-ci.org/QMatrixClient/libqmatrixclient/branches);
   - [ ] AppVeyor CI: [![libQMatrixClient@AppVeyor](https://img.shields.io/appveyor/ci/QMatrixClient/libQMatrixClient/master.svg?logo=appveyor)](https://ci.appveyor.com/project/libQMatrixClient/quaternion).
 
 Actions:
