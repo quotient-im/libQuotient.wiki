@@ -1,0 +1,56 @@
+# User color-coding standard draft proposal
+
+In addition to showing `MXID` for user disambiguation, it makes sense to use color-coding for user names.
+To provide a common color disambiguation functionality across the clients, the next algorithm is proposed.
+
+## Introdution
+
+Currently, projects like [matrix react sdk](https://github.com/matrix-org/matrix-react-sdk/blob/master/src/components/views/messages/SenderProfile.js#L100) or [telegram desktop](https://github.com/telegramdesktop/tdesktop/blob/master/Telegram/SourceFiles/data/data_peer.cpp#L51) are using ~8 colors table to distinguish user names. While it is possible to accept that method and standardize it for the matrix, another idea for color selection is proposed too.
+
+The idea is to hash user identifier for hue value from [HSL, HSV or similar color model with hue](https://en.wikipedia.org/wiki/HSL_and_HSV) in a range from 0 to 1.
+Additional recommendations for the other parameters like saturation and lightness to make the text readable on different backgrounds is also provided (`TODO:` *decide is it a recommendation or part of the standard*)
+
+## Implementation
+
+### String to hue hash algorithm
+
+`TODO:` select something like:
++ [0x263b's solution](https://gist.github.com/0x263b/2bdd90886c2036a1ad5bcf06d6e6fb37)
++ [xxHash](https://cyan4973.github.io/xxHash/)
++ something else 
+`TODO:` select `MXID` or `display name` as input.
+
+and normalize result by scaling between 0 and 1 to accept as hue value.
+
+### Result color generation recommendations
+
+According to ["How To Avoid Equidistant HSV Colors" by Gregor Aisch](https://www.vis4.net/blog/2011/12/avoid-equidistant-hsv-colors/), [zenozeng's color-hash FAQ section](https://github.com/zenozeng/color-hash#why-not-lab) and my general subject's knowledge, different hue values, ceteris paribus, are perceived "not equally" due to the physiology of the human eye.
+
+Possible recommendations are:
++ work with LAB color model: use HCL color space ([chroma.js](https://github.com/gka/chroma.js) could be used as reference probably)
++ ignore it and use HSL, since it's easier in some cases:
+  Naive implementation with experimentally picked values is showing acceptable results:
+  
+```
+Hue: as described earlied,
+Saturation: 1-backgroundColor.hslSaturation,
+/* experimentally picked values:
+  bg lightness=0 -> text lightness=0.9
+  bg lightness=1 -> text lightness=0.3
+  so line equation by two points:
+  y = -0.6x + 0.9
+ */
+Lightness: -0.6*backgroundColor.hslLightness + 0.9),
+Alpha: generalTextColor.alpha
+```
+checked with kde themes:
+![Imgur](https://i.imgur.com/DXb8UL7.png)
+
+## Sources
+
++ [zenozeng/color-hash](https://github.com/zenozeng/color-hash)
++ [0x263b/colors.md: Random color from string in javascript](https://gist.github.com/0x263b/2bdd90886c2036a1ad5bcf06d6e6fb37)
++ ["How To Avoid Equidistant HSV Colors"](https://www.vis4.net/blog/2011/12/avoid-equidistant-hsv-colors/)
++ [i want hue](http://tools.medialab.sciences-po.fr/iwanthue/)
++ [chroma.js](https://github.com/gka/chroma.js)
++ [telegram desktop `PeerUserpicColor`](https://github.com/telegramdesktop/tdesktop/blob/master/Telegram/SourceFiles/data/data_peer.cpp#L51)
