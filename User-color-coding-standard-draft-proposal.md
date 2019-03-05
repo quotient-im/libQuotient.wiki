@@ -15,7 +15,7 @@ Additional recommendations for the other parameters like saturation and lightnes
 ### String to hue hash algorithm
 
 `TODO:` select something like:
-+ [0x263b's solution](https://gist.github.com/0x263b/2bdd90886c2036a1ad5bcf06d6e6fb37)
++ [0x263b's solution](https://gist.github.com/0x263b/2bdd90886c2036a1ad5bcf06d6e6fb37#hsl)
 + [xxHash](https://cyan4973.github.io/xxHash/)
 + something else 
 `TODO:` select `MXID` or `display name` as input.
@@ -26,7 +26,7 @@ and normalize result by scaling between 0 and 1 to accept as hue value.
 
 According to ["How To Avoid Equidistant HSV Colors" by Gregor Aisch](https://www.vis4.net/blog/2011/12/avoid-equidistant-hsv-colors/), [zenozeng's color-hash FAQ section](https://github.com/zenozeng/color-hash#why-not-lab) and my general subject's knowledge, different hue values, ceteris paribus, are perceived "not equally" due to the physiology of the human eye.
 
-Possible recommendations are:
+Possible recommendations could be:
 + work with LAB color model: use HCL color space ([chroma.js](https://github.com/gka/chroma.js) could be used as reference probably)
 + ignore it and use HSL, since it's easier in some cases:
   Naive implementation with experimentally picked values is showing acceptable results:
@@ -54,3 +54,4 @@ checked with kde themes:
 + [i want hue](http://tools.medialab.sciences-po.fr/iwanthue/)
 + [chroma.js](https://github.com/gka/chroma.js)
 + [telegram desktop `PeerUserpicColor`](https://github.com/telegramdesktop/tdesktop/blob/master/Telegram/SourceFiles/data/data_peer.cpp#L51)
++ [Quaternion PR](https://github.com/QMatrixClient/Quaternion/pull/528)
