@@ -18,6 +18,7 @@ Additional recommendations for the other parameters like saturation and lightnes
 + [0x263b's solution](https://gist.github.com/0x263b/2bdd90886c2036a1ad5bcf06d6e6fb37#hsl)
 + [xxHash](https://cyan4973.github.io/xxHash/)
 + something else 
+
 `TODO:` select `MXID` or `display name` as input.
 
 and normalize result by scaling between 0 and 1 to accept as hue value.
