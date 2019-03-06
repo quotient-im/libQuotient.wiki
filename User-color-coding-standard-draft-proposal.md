@@ -21,6 +21,8 @@ Additional recommendations for the other parameters like saturation and lightnes
 
 User `MXID` as input and normalize result by scaling between 0 and 1 to accept as hue value.
 
+>Rationale: Use a persistent user identifier to keep the same color e.g. on user displayName changed.
+
 ### Result color generation recommendations
 
 According to ["How To Avoid Equidistant HSV Colors" by Gregor Aisch](https://www.vis4.net/blog/2011/12/avoid-equidistant-hsv-colors/), [zenozeng's color-hash FAQ section](https://github.com/zenozeng/color-hash#why-not-lab) and my general subject's knowledge, different hue values, ceteris paribus, are perceived "not equally" due to the physiology of the human eye.
