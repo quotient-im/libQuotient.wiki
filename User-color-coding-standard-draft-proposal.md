@@ -19,7 +19,7 @@ Additional recommendations for the other parameters like saturation and lightnes
 + [xxHash](https://cyan4973.github.io/xxHash/)
 + something else 
 
-`TODO:` select `MXID` or `display name` as input.
+User `MXID` as input.
 
 and normalize result by scaling between 0 and 1 to accept as hue value.
 
