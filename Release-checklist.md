@@ -20,7 +20,8 @@ Actions:
 
 Post-check:
 - [ ] Open the release page in Incognito/Privacy mode; check:
-  - [ ] the version (should be "Version ###");
-  - [ ] the Git tag (should be "N.M.L", NOT "N.M");
+  - [ ] the version (should be "Version ###")
+  - [ ] the Git tag (should be "N.M.L", NOT "N.M")
 
+- [ ] Post a TWIM update
 - [ ] Congratulate everyone and have a drink :)
