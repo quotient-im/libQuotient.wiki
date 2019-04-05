@@ -3,7 +3,7 @@ Pre-check:
 - [ ] Check the latest branch/commit:
   - [ ] in the repo
   - [ ] Travis CI: [![libQMatrixClient@Travis](https://img.shields.io/travis/QMatrixClient/libqmatrixclient/master.svg)](https://travis-ci.org/QMatrixClient/libqmatrixclient/branches);
-  - [ ] AppVeyor CI: [![libQMatrixClient@AppVeyor](https://img.shields.io/appveyor/ci/QMatrixClient/libQMatrixClient/master.svg?logo=appveyor)](https://ci.appveyor.com/project/libQMatrixClient/quaternion).
+  - [ ] AppVeyor CI: [![libQMatrixClient@AppVeyor](https://img.shields.io/appveyor/ci/QMatrixClient/libQMatrixClient/master.svg?logo=appveyor)](https://ci.appveyor.com/project/QMatrixClient/libqmatrixclient).
 - [ ] Check the version number in `CMakeLists.txt`
 - [ ] Rebuild (from scratch) qmc-example and run it locally
 - [ ] Check that contents of README.md and CONTRIBUTING.md are up-to-date
