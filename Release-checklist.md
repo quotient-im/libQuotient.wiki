@@ -3,7 +3,7 @@ Pre-check:
 - [ ] Check the latest branch/commit:
   - [ ] in the repo
   - [ ] Travis CI: [![libQuotient@Travis](https://img.shields.io/travis/quotient-im/libQuotient/master.svg)](https://travis-ci.org/quotient-im/libQuotient/branches);
-  - [ ] AppVeyor CI: [![libQuotient@AppVeyor](https://img.shields.io/appveyor/ci/quotient-im/libQuotient/master.svg?logo=appveyor)](https://ci.appveyor.com/project/quotient-im/libQuotient).
+  - [ ] AppVeyor CI: [![libQuotient@AppVeyor](https://img.shields.io/appveyor/ci/Quotient/libQuotient/master.svg?logo=appveyor)](https://ci.appveyor.com/project/quotient-im/libQuotient).
 - [ ] Check the version number in `CMakeLists.txt`
 - [ ] Rebuild (from scratch) qmc-example and run it locally
 - [ ] Check that contents of README.md and CONTRIBUTING.md are up-to-date
