@@ -6,7 +6,7 @@ Pre-check:
   - [ ] AppVeyor CI: [![libQuotient@AppVeyor](https://img.shields.io/appveyor/ci/Quotient/libqmatrixclient/master.svg?logo=appveyor)](https://ci.appveyor.com/project/Quotient/libqmatrixclient).
 - [ ] Check the version number in `CMakeLists.txt`
 - [ ] Rebuild (from scratch) qmc-example and run it locally
-- [ ] Check that contents of README.md and CONTRIBUTING.md are up-to-date
+- [ ] Check that contents of README.md, CONTRIBUTING.md, SECURITY.md are up-to-date
 
 Actions:
 - [ ] Go to the [Releases page](/quotient-im/libQuotient/releases) and make a draft for release notes:
@@ -16,7 +16,7 @@ Actions:
 - [ ] Finalise the release at GitHub:
   - [ ] Fill in the tag
   - [ ] Publish release notes
-- [ ] Update the topic in #quaternion
+- [ ] Update the topic in #quotient
 
 Post-check:
 - [ ] Open the release page in Incognito/Privacy mode; check:
