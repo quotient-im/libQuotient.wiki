@@ -33,16 +33,14 @@ So, the basic structure of the project changed a bit, libQtOlm was added as depe
 
 ```
                               +--------------------------------------------+
-                              |   Quaternion/Spectral/Telepathy-Tank/etc   |
+                              |   Quaternion/Spectral/Telepathy|Tank/etc   |
 +------------------+          +--------------------------------------------+
 |      CS API      |  <---->  |                  libQuotient               |
 +------------------+          +-------------------------------+------------+
-|Synapse homeserver|          |                               |  libQtOlm  |
-+------------------+          +-------------------------------+------------+
-                              |                     Qt                     |
-                              +-------------------------------+------------+
-                              |                               |   libolm   |
-                              +-------------------------------+------------+
+|Synapse homeserver|          |               Qt              |  libQtOlm  |
++------------------+          +--------------------------------------------+
+                                                              |   libolm   |
+                                                              +------------+
 ```
 During the coding period, I've resorted to [the specification](https://matrix.org/docs/spec/client_server/latest), [the guide](https://matrix.org/docs/guides/end-to-end-encryption-implementation-guide) and the [python last year GSoC implementation](https://github.com/Zil0/matrix-python-sdk/wiki) actively. And added [minor fix for the documentation](https://github.com/matrix-org/matrix-doc/pull/2157) about names constants at the documentation examples.
 
