@@ -25,7 +25,7 @@ The project aimed at adding end-to-end encryption to libQuotient for future supp
 Regarding my initial [proposal](https://github.com/quotient-im/libQuotient/wiki/_GSoC-2019-E2EE-proposal), I’ve completed tasks enough for message receiving, and not finished tasks related to message sending.
 
 Focused on libQuotient, I've also [added changes to Quaternion client](https://github.com/quotient-im/Quaternion/commits/aa13q-e2ee) to support the proposed API and test the results.
-I've reused libQtOlm, which is a Qt wrapper to the matrix olm library and [contributed to provide better compatibility during building and deployment](https://gitlab.com/b0/libqtolm/merge_requests?scope=all&utf8=%E2%9C%93&state=all&author_username=aa13q).
+I've reused libQtOlm, which is a Qt wrapper to the matrix olm library and [contributed to provide better compatibility during its building and deployment](https://gitlab.com/b0/libqtolm/merge_requests?scope=all&utf8=%E2%9C%93&state=all&author_username=aa13q).
 This also required to dive into the olm library itself and provide [minor patch](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde) for the olm CMake files too.
 
 
@@ -42,7 +42,7 @@ So, the basic structure of the project changed a bit, libQtOlm was added as a de
                                                               |   libolm   |
                                                               +------------+
 ```
-During the coding period, I've resorted to [the specification](https://matrix.org/docs/spec/client_server/latest), [the guide](https://matrix.org/docs/guides/end-to-end-encryption-implementation-guide) and the [python last year GSoC implementation](https://github.com/Zil0/matrix-python-sdk/wiki) actively. And added [minor fix for the documentation](https://github.com/matrix-org/matrix-doc/pull/2157) about names constants at the documentation examples.
+During the coding period, I've resorted to [the specification](https://matrix.org/docs/spec/client_server/latest), [the guide](https://matrix.org/docs/guides/end-to-end-encryption-implementation-guide) and the [last year GSoC python implementation](https://github.com/Zil0/matrix-python-sdk/wiki) actively. And added [minor fix for the documentation](https://github.com/matrix-org/matrix-doc/pull/2157) about names constants at the documentation examples.
 
 ### Keys and room initialization tasks
 
@@ -58,13 +58,19 @@ The result of the iteration was provided as [pull request](https://github.com/qu
 
 ### Receiving encrypted messages
 
-Next step was to implement `EncryptedEvent` support. After the additional changes to the [libQtOlm](https://gitlab.com/b0/libqtolm/merge_requests?scope=all&utf8=%E2%9C%93&state=merged&author_username=aa13q) and [olm](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde) to support in-tree building, I've dived into the documentation to support encrypted messages, found minor issue at the example and fixed it at [the docs](https://github.com/matrix-org/matrix-doc/pull/2157) and [the library](https://gitlab.com/b0/libqtolm/merge_requests/3). @kitsune introduced new logging categories and fixed memory leaks and dangling pointers at my code and provided. He also provided recommendations how to organize messages decryption on-the-go without storing them decrypted to avoid security and architecture problems.
+Next step was to implement `EncryptedEvent` support. After the additional changes to the [libQtOlm](https://gitlab.com/b0/libqtolm/merge_requests?scope=all&utf8=%E2%9C%93&state=merged&author_username=aa13q) and [olm](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde) to support in-tree building, I've dived into the documentation to support encrypted messages, found minor issue at the example and fixed it at [the docs](https://github.com/matrix-org/matrix-doc/pull/2157) and [the library](https://gitlab.com/b0/libqtolm/merge_requests/3).
 
-Looking at python implementation as a reference and implementing similar logic, I've started to realize better how the things work and what parts are missing to implement receiving of the encrypted messages.
+@kitsune provided recommendations on how to organize messages decryption on-the-go without storing them decrypted to avoid security and architecture problems. The `EncryptedEvent` event type is used when sending encrypted events. It can be used either within a room (in which case it will have all of the Room Event fields), or as a to-device event. The encrypted payload can contain any message event. However, for most of the cases, the message event is the room message event. And even for the to-device events, the context is for the room. So, to simplify integration to the timeline, `EncryptedEvent` is a `RoomEvent` inheritor. Strictly speaking though, it's not always a `RoomEvent`, but an `Event` in general. It's possible because `RoomEvent` interface is similar to `Event`'s one and doesn't add new restrictions, just provides additional features. This was also referenced at the code implementation.
 
-`TODO`
+The iteration with draft `EncryptedEvents` implementation was provided as a [PR](https://github.com/quotient-im/libQuotient/pull/335). @kitsune introduced new logging categories and fixed memory leaks and dangling pointers after that.
 
-Additional contribution to test results with Quaternion: [aa13q-e2ee branch](https://github.com/quotient-im/Quaternion/commits/aa13q-e2ee)
+Looking at python implementation as a reference and implementing similar logic, I've started to realize better how the things work, how olm session is used to share the keys and initialize the megolm session at the room. And realized what parts are missing to implement receiving of the encrypted messages. 
+
+During the debugging, I've fixed `EncryptionManager` initialization place, implemented `RoomKeyEvent` to support olm session initialization, added handling of the to-device messages and fixed megolm inbound session decryption logic. As a result, I've provided actual working code for receiving messages that could be reused at the project. I've also provided missing Arch Linux packages for the community to test it with my native environment too.
+
+The result were introduced as final [PR](https://github.com/quotient-im/libQuotient/pull/346).
+
+Additional contribution were provided to test results with Quaternion: [aa13q-e2ee branch](https://github.com/quotient-im/Quaternion/commits/aa13q-e2ee)
 
 ## Demonstration
 [![Imgur](https://i.imgur.com/BKmhvni.jpg)](https://youtu.be/gGykLh4mVDg)
