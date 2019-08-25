@@ -29,7 +29,7 @@ I've reused libQtOlm, which is a Qt wrapper to the matrix olm library and [contr
 This also required to dive into the olm library itself and provide [minor patch](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde) for the olm CMake files too.
 
 
-So, the basic structure of the project changed a bit, libQtOlm was added as dependency:
+So, the basic structure of the project changed a bit, libQtOlm was added as a dependency to support libolm:
 
 ```
                               +--------------------------------------------+
@@ -46,11 +46,15 @@ During the coding period, I've resorted to [the specification](https://matrix.or
 
 ### Keys and room initialization tasks
 
-`TODO` more details
+After [sorting it out](https://github.com/quotient-im/libQuotient/commit/af623d68df8cec92277e9a40f18beac617b5d397) with the additional dependencies, I've focused on receiving `m.room.encryption` event properly to detect additional megolm properties such as rotation criteria like `rotation_period_msgs` and `rotation_period_ms`. After [the contribution](https://github.com/quotient-im/libQuotient/commit/bb98bd26bdd72998e09553e1703d552d1d217f86), I've got full `EncryptionEvent` support.
 
-[Provided PR](https://github.com/quotient-im/libQuotient/pull/329). To implement it, I've [added initial Qt<5.10 support to qtolm](https://gitlab.com/aa13q/libqtolm/commit/5bfc42417d8ee741d2f5a723a2939c895734b92b), [integrated qtolm to quotient](https://github.com/a-andreyev/libQuotient/commit/e081538272a292cc5982494120a6e8afbe7ccefd). Also provided [olm PR](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde), [libQtOlm MR](https://gitlab.com/b0/libqtolm/merge_requests/3) about in-tree dependencies building. Introduced `EncryptionManager` class to handle device-related encryption management and added initial support to save it via `AccountSettings::encryptionAccountPickle`. [Additional PR]() about new account and identity keys generation logic.
+The next thing that [was introduced](https://github.com/quotient-im/libQuotient/commit/69ba71cca36b4a90328d169c845195f39c041a3a) is the `EncryptionManager` class, which provides methods to work with the olm account. `EncryptionManager` gives access to `QtOlm::Account` field from the QtOlm wrapper of the olm library. It also provided to handle all the device-specific intialization, such as handling `targetKeysNumber` and methods like uploading device and one-time keys, olm session decryption. To provide an option to save olm account after application restarts, additional option `AccountSettings::encryptionAccountPickle` was introduced.
 
-[The note from This Week In Matrix](https://matrix.org/blog/2019/06/21/this-week-in-matrix-2019-06-21)
+Next task was [uploading device keys](https://github.com/quotient-im/libQuotient/commit/79f6f33bbbd60eafe92b5187a3bf5fd8966f8bf5) and [one-time keys](https://github.com/quotient-im/libQuotient/commit/e1bee9d71d88d6500d2c6124689a0e8685aeab90), which required attention to the request scructure and fields.
+
+The result of the current iteration was provided as [pull request](https://github.com/quotient-im/libQuotient/pull/329) for a review and Quotient and Spectral clients successfully uploaded device keys, while one-time keys required additional fixes during actual decryption later.
+
+[The note at This Week In Matrix were also provided](https://matrix.org/blog/2019/06/21/this-week-in-matrix-2019-06-21).
 
 ### Receiving encrypted messages
 
