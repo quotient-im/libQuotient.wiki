@@ -58,7 +58,11 @@ The result of the iteration was provided as [pull request](https://github.com/qu
 
 ### Receiving encrypted messages
 
-`TODO` more details
+Next step was to implement `EncryptedEvent` support. After the additional changes to the [libQtOlm](https://gitlab.com/b0/libqtolm/merge_requests?scope=all&utf8=%E2%9C%93&state=merged&author_username=aa13q) and [olm](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde) to support in-tree building, I've dived into the documentation to support encrypted messages, found minor issue at the example and fixed it at [the docs](https://github.com/matrix-org/matrix-doc/pull/2157) and [the library](https://gitlab.com/b0/libqtolm/merge_requests/3). @kitsune introduced new logging categories and fixed memory leaks and dangling pointers at my code and provided. He also provided recommendations how to organize messages decryption on-the-go without storing them decrypted to avoid security and architecture problems.
+
+Looking at python implementation as a reference and implementing similar logic, I've started to realize better how the things work and what parts are missing to implement receiving of the encrypted messages.
+
+`TODO`
 
 Additional contribution to test results with Quaternion: [aa13q-e2ee branch](https://github.com/quotient-im/Quaternion/commits/aa13q-e2ee)
 
