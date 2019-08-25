@@ -11,7 +11,7 @@
 
 **Mentors**: [Alexey Rusakov](https://matrix.to/#/@kitsune:matrix.org), [Hubert Chathi](https://matrix.to/#/@uhoreg:matrix.org)
 
-**Working branch**: [aa13q-E2EE](https://github.com/a-andreyev/libQuotient/commits/aa13q-E2EE)
+**Contribution**: [libQuotient GSoC E2EE PRs list](https://github.com/quotient-im/libQuotient/issues?q=author%3Aa-andreyev+label%3AGSoC2019)
 
 ## Weekly plan
 
