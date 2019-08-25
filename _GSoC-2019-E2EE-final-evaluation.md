@@ -26,7 +26,7 @@ Regarding my initial [proposal](https://github.com/quotient-im/libQuotient/wiki/
 
 Focused on libQuotient, I've also [added changes to Quaternion client](https://github.com/quotient-im/Quaternion/commits/aa13q-e2ee) to support the proposed API and test the results.
 I've reused libQtOlm, which is a Qt wrapper to the matrix olm library and [contributed to provide better compabitily during building and deployment](https://gitlab.com/b0/libqtolm/merge_requests?scope=all&utf8=%E2%9C%93&state=all&author_username=aa13q).
-This also required to dive into the olm library itself and provide [minor patch](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde) olm CMake files too.
+This also required to dive into the olm library itself and provide [minor patch](https://gitlab.matrix.org/matrix-org/olm/commit/aa0c9ab6b51d182cb78ab4cc75c81c0054765bde) for the olm CMake files too.
 
 
 So, the basic structure of the project changed a bit, libQtOlm was added as dependency:
