@@ -67,6 +67,10 @@ change. Basically, it would implement a well-known "God class" antipattern. Earl
 been created, `Connection` usurped a part of application layer. As a result, we have `Connection::newRoom()`, `Connection::joinedRoom()` etc. in it while, ideally, there should be a `RoomManager` class that would have
 those signals - and `Connection` would do session handling and general dispatching instead.)
 
+Note that to get anything useful on rooms or users you need to first wait until the first sync is entirely
+complete - use `Connection::syncDone()` for that. After that you can get, e.g., the list of rooms from
+`Connection::rooms()`.
+
 ## [`BaseJob`](https://github.com/quotient-im/libQuotient/blob/master/lib/jobs/basejob.h)
 
 As the name says, this is the base for job classes that represent API requests to a Matrix homeserver (generally
@@ -140,10 +144,29 @@ an event type is totally unknown the library will attempt to make the best objec
 or `StateEventBase`), providing a means to read the event content as a raw JSON object, placing room events
 in the right room and keeping state room events in the room's state map.
 
+As of this writing, the library does not have a way of visualisation for Events. In the meantime, maybe
+the most comprehensive example to borrow from is the code of
+[Quaternion](https://github.com/quotient-im/Quaternion) and especially the entire contents of
+[MessageEventModel::data()](https://github.com/quotient-im/Quaternion/blob/master/client/models/messageeventmodel.cpp#L400).
+
 ## [`Room`](https://github.com/quotient-im/libQuotient/blob/master/lib/room.h)
 
 This class encapsulates both the state and the timeline of a room (as seen through a given `Connection` -
 see above) and provides operations to interact with it.
+
+### Timeline
+
+There are a few touch points to handle receiving new events. You may again find
+[the code of Quaternion's MessageEventModel](https://github.com/quotient-im/Quaternion/blob/master/client/models/messageeventmodel.cpp) to be a useful reference - this time its constructor, the part where all the signals are connected.
+- To merely update the view with new messages, use `Room::addedMessages()`.
+- If you need to catch events before adding (that is necessary to call `beginInsertRows()` in Qt models,
+  e.g.) there's `Room::aboutToAddNewMessages()` ("newest" edge of the timeline) and
+  `Room::aboutToAddHistoricalMessages()` ("oldest" edge of the timeline). The library does not, in principle,
+  add events in the middle of the timeline.
+- Events can be hidden, replaced (with editing), redacted or otherwise updated - watch for
+  `Room::updatedEvent()` in such cases.
+- Things become more entangled when you start sending messages and want to track pending events - that's
+  where all the `Room::pendingEvent*()` signals come useful.
 
 ## [`User`](https://github.com/quotient-im/libQuotient/blob/master/lib/user.h)
 This class represents a Matrix user (as seen through a given `Connection` - see above), maintains its display names and avatars. `Connection::user()` accessors return a somewhat special `User` object representing the user identified by the connection's access token (aka "local user").
