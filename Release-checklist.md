@@ -2,10 +2,10 @@ Pre-check:
 - [ ] There are no pending issues in the Roadmap for this release (if there are, move them away or close them)
 - [ ] Check the latest branch/commit:
   - [ ] in the repo
-  - [ ] Travis CI: [![libQuotient@Travis](https://img.shields.io/travis/quotient-im/libQuotient/master.svg)](https://travis-ci.org/quotient-im/libQuotient/branches);
-  - [ ] AppVeyor CI: [![libQuotient@AppVeyor](https://img.shields.io/appveyor/ci/Quotient/libqmatrixclient/master.svg?logo=appveyor)](https://ci.appveyor.com/project/Quotient/libqmatrixclient).
+  - [ ] Travis CI: [![libQuotient@Travis](https://img.shields.io/travis/com/quotient-im/libQuotient/master.svg)](https://travis-ci.com/quotient-im/libQuotient/branches);
+  - [ ] AppVeyor CI: [![libQuotient@AppVeyor](https://img.shields.io/appveyor/build/Quotient/libQuotient)](https://ci.appveyor.com/project/Quotient/libQuotient).
 - [ ] Check the version number in `CMakeLists.txt`
-- [ ] Rebuild (from scratch) qmc-example and run it locally
+- [ ] Rebuild (from scratch) quotest and run it locally
 - [ ] Check that contents of README.md, CONTRIBUTING.md, SECURITY.md are up-to-date
 
 Actions:
