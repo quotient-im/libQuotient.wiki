@@ -1,5 +1,7 @@
 Pre-check:
 - [ ] There are no pending issues in the Roadmap for this release (if there are, move them away or close them)
+- [ ] Check out the latest matrix-doc and `make update-api`
+  - [ ] If there are changes, review/commit/push them
 - [ ] Check the latest branch/commit:
   - [ ] in the repo
   - [ ] Travis CI: [![libQuotient@Travis](https://img.shields.io/travis/com/quotient-im/libQuotient/master.svg)](https://travis-ci.com/quotient-im/libQuotient/branches);
