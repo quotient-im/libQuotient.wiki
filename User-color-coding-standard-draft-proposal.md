@@ -5,7 +5,7 @@ To provide a common color disambiguation functionality across the clients, the n
 
 ## Introdution
 
-Currently, projects like [matrix react sdk (at least at v1.0](https://github.com/matrix-org/matrix-react-sdk/blob/v1.0.0/src/components/views/messages/SenderProfile.js#L100)) or [telegram desktop (at least a v2.0)](https://github.com/telegramdesktop/tdesktop/blob/v2.0.0/Telegram/SourceFiles/data/data_peer.cpp#L51) are using ~8 colors table to distinguish user names. While it is possible to accept that method and standardize it for the matrix or provide additional user defined property, another idea for color selection is proposed too.
+Currently, projects like [matrix react sdk (at least at v1.0)](https://github.com/matrix-org/matrix-react-sdk/blob/v1.0.0/src/components/views/messages/SenderProfile.js#L100) or [telegram desktop (at least a v2.0)](https://github.com/telegramdesktop/tdesktop/blob/v2.0.0/Telegram/SourceFiles/data/data_peer.cpp#L51) are using ~8 colors table to distinguish user names. While it is possible to accept that method and standardize it for the matrix or provide additional user defined property, another idea for color selection is proposed too.
 
 The idea is to hash user identifier for hue value from [HSL, HSV or similar color model with hue](https://en.wikipedia.org/wiki/HSL_and_HSV) in a range from 0 to 1.
 Additional recommendations for the other parameters like saturation and lightness to make the text readable on different backgrounds is also provided (`TODO:` *decide is it a recommendation or part of the standard*).
