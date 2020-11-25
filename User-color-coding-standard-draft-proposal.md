@@ -36,7 +36,7 @@ Possible recommendations could be:
   Naive implementation with experimentally picked values is showing acceptable results:
   
 ```
-Hue: as described earlied,
+Hue: as described earlier,
 Saturation: 1-backgroundColor.hslSaturation,
 /* experimentally picked values:
   bg lightness=0 -> text lightness=0.9
