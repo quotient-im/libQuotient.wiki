@@ -47,8 +47,13 @@ Saturation: 1-backgroundColor.hslSaturation,
 Lightness: -0.7*backgroundColor.hslLightness + 0.9),
 Alpha: generalTextColor.alpha
 ```
-checked with kde themes:
+checked with kde themes, quaternion:
+
 ![Imgur](https://i.imgur.com/DXb8UL7.png)
+
+and neochat:
+
+![Imgur](https://i.imgur.com/IlmD6FY.png)
 
 ## Sources
 
