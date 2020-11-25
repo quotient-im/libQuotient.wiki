@@ -59,5 +59,5 @@ checked with kde themes:
 + [chroma.js](https://github.com/gka/chroma.js)
 + [telegram desktop `PeerUserpicColor`](https://github.com/telegramdesktop/tdesktop/blob/master/Telegram/SourceFiles/data/data_peer.cpp#L51)
 + [Quaternion PR](https://github.com/QMatrixClient/Quaternion/pull/528)
-+ [libqmatrixclient PR](https://github.com/QMatrixClient/libqmatrixclient/pull/298)
++ [libQuotient PR](https://github.com/quotient-im/libQuotient/pull/298)
 + [XMPP XEP-0392: Consistent Color Generation](https://xmpp.org/extensions/xep-0392.html)
