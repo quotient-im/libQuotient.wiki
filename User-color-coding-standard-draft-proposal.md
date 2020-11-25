@@ -62,7 +62,7 @@ and neochat:
 + ["How To Avoid Equidistant HSV Colors"](https://www.vis4.net/blog/2011/12/avoid-equidistant-hsv-colors/)
 + [i want hue](http://tools.medialab.sciences-po.fr/iwanthue/)
 + [chroma.js](https://github.com/gka/chroma.js)
-+ [telegram desktop `PeerUserpicColor`](https://github.com/telegramdesktop/tdesktop/blob/master/Telegram/SourceFiles/data/data_peer.cpp#L51)
++ [telegram desktop `PeerUserpicColor`](https://github.com/telegramdesktop/tdesktop/blob/master/Telegram/SourceFiles/data/data_peer.cpp#L66)
 + [Quaternion PR](https://github.com/QMatrixClient/Quaternion/pull/528)
 + [libQuotient PR](https://github.com/quotient-im/libQuotient/pull/298)
 + [NeoChat MR](https://invent.kde.org/network/neochat/-/merge_requests/87)
