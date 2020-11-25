@@ -65,4 +65,5 @@ and neochat:
 + [telegram desktop `PeerUserpicColor`](https://github.com/telegramdesktop/tdesktop/blob/master/Telegram/SourceFiles/data/data_peer.cpp#L51)
 + [Quaternion PR](https://github.com/QMatrixClient/Quaternion/pull/528)
 + [libQuotient PR](https://github.com/quotient-im/libQuotient/pull/298)
++ [NeoChat MR](https://invent.kde.org/network/neochat/-/merge_requests/87)
 + [XMPP XEP-0392: Consistent Color Generation](https://xmpp.org/extensions/xep-0392.html)
