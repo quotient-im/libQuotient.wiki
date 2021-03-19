@@ -177,9 +177,8 @@ TODO: turn it to a minimalistic Matrix client
 #include <connection.h>
 #include <room.h>
 #include <QCoreApplication>
-#include <iostream>
 
-void main(int argc, char* argv[]) {
+int main(int argc, char* argv[]) {
     if (argc < 4)
         return -1;
 
@@ -195,11 +194,11 @@ void main(int argc, char* argv[]) {
     // Connection::connectWithToken() allows to connect using an existing access token.
     auto* c = new Connection(&app);
     c->connectToServer(userMxid, password, deviceName); // The homeserver is resolved from the user name
-    connect(c, &Connection::connected, с, [c] {
+   app.connect(c, &Connection::connected, c [c] {
         qInfo() << "Connected, server: " << c->homeserver().toDisplayString();
         c->syncLoop();
     });
-    connect(c, &Connection::resolveError, c, [c](const QString& error) {
+    app.connect(c, &Connection::resolveError, c, [&](const QString& error) {
         qInfo() << "Failed to resolve the server: " << error;
         app.exit(-2);
     });
@@ -216,7 +215,7 @@ void main(int argc, char* argv[]) {
         qInfo() << "That's all, thank you";
         c->logout();
     });
-    connect(c, &Connection::loggedOut, &app, &QCoreApplication::quit);
+    app.connect(c, &Connection::loggedOut, &app, &QCoreApplication::quit);
 
     return app.exec(); // Start event loop through which things actually happen
 }
