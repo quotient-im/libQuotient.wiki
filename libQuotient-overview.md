@@ -194,7 +194,7 @@ int main(int argc, char* argv[]) {
     // Connection::connectWithToken() allows to connect using an existing access token.
     auto* c = new Connection(&app);
     c->connectToServer(userMxid, password, deviceName); // The homeserver is resolved from the user name
-    app.connect(c, &Connection::connected, c [c] {
+    app.connect(c, &Connection::connected, c, [c] {
         qInfo() << "Connected, server: " << c->homeserver().toDisplayString();
         c->syncLoop();
     });
