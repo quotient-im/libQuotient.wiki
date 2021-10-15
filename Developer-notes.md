@@ -21,7 +21,7 @@ When the sync data arrive, (see `Connection::onSyncSuccess()`), there are two po
   - The library sends the merged `localState` to the server.
   - The client application (already aware about local changes) is notified about the remote changes using this 2P-Set.
 
-## 2. Local management of unread event counts
+## 2. Saving unread event counts
 
 In order to still keep around the information about unread messages without storing the local timeline in the cache, the number of unread messages since the fully read marker (exposed via `Room::unreadCount()` or, since v0.7, via `Room::notFullyReadStats().count`) is saved to the cache. Since the cache is saved on an existing or empty timeline but is always read into an empty timeline, one should be careful with the arising room state discrepancy. With `c` being the count of notable (i.e. used for unread counting logic defined by [MSC2654](https://github.com/matrix-org/matrix-doc/pull/2654/files)) events, the possible cases are as follows:
 1. Local timeline empty when saving: restoring as is in all cases
