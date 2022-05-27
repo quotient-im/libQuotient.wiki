@@ -207,15 +207,18 @@ int main(int argc, char* argv[]) {
         const auto& allRooms = c->allRooms();
         qInfo() << "Sync done;" << allRooms.count() << "room(s) and"
                 << c->users().count() << "user(s) received";
-        for (auto* room: allRooms) {
-            qInfo() << "\nRoom display name:" << room->displayName()
-                    << "\nRoom topic:" << room->topic()
-                    << "\nJoined members:" << room->joinedCount() << "\n";
-        }
-        qInfo() << "That's all, thank you";
-        c->logout();
+        // Schedule logout after all rooms already queued for updating are done
+        QMetaObject::invokeMethod(c, [c] {
+            qInfo() << "That's all, thank you";
+            c->logout();
+        }, Qt::QueuedConnection);
     });
-    app.connect(c, &Connection::loggedOut, &app, &QCoreApplication::quit);
+    QObject::connect(c, &Connection::loadedRoomState, c, [c](Room* r) {
+        qInfo() << "\nRoom display name:" << room->displayName()
+                << "\nRoom topic:" << room->topic()
+                << "\nJoined members:" << room->joinedCount() << "\n";
+    });
+    QObject::connect(c, &Connection::loggedOut, &app, &QCoreApplication::quit);
 
     return app.exec(); // Start event loop through which things actually happen
 }
