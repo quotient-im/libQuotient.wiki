@@ -213,7 +213,7 @@ int main(int argc, char* argv[]) {
             c->logout();
         }, Qt::QueuedConnection);
     });
-    QObject::connect(c, &Connection::loadedRoomState, c, [c](Room* r) {
+    QObject::connect(c, &Connection::loadedRoomState, c, [c](Quotient::Room* r) {
         qInfo() << "\nRoom display name:" << room->displayName()
                 << "\nRoom topic:" << room->topic()
                 << "\nJoined members:" << room->joinedCount() << "\n";
