@@ -6,7 +6,6 @@ Pre-check:
 - [ ] Check the latest branch/commit:
   - [ ] in the repo
   - [ ] GitHub Actions: [![libQuotient:GHA](https://github.com/quotient-im/libQuotient/workflows/CI/badge.svg?branch=master)](https://github.com/quotient-im/libQuotient/actions?query=branch%3Amaster)
-  - [ ] AppVeyor CI: [![libQuotient@AppVeyor](https://img.shields.io/appveyor/build/Quotient/libQuotient)](https://ci.appveyor.com/project/Quotient/libQuotient) (to be migrated to GHA)
 - [ ] Check the version number in `CMakeLists.txt`
 - [ ] Rebuild (from scratch) quotest and run it locally
 - [ ] Check that contents of README.md, CONTRIBUTING.md, SECURITY.md are up-to-date
