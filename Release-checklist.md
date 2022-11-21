@@ -5,7 +5,7 @@ Pre-check:
   - [ ] If there are changes, review/commit/push them
 - [ ] Check the latest branch/commit:
   - [ ] in the repo
-  - [ ] GitHub Actions: [![libQuotient:GHA](https://github.com/quotient-im/libQuotient/workflows/CI/badge.svg?branch=master)](https://github.com/quotient-im/libQuotient/actions?query=branch%3Amaster)
+  - [ ] GitHub Actions: [![libQuotient:GHA](https://github.com/quotient-im/libQuotient/workflows/CI/badge.svg?branch=dev)](https://github.com/quotient-im/libQuotient/actions?query=branch%3Adev)
 - [ ] Check the version number in `CMakeLists.txt`
 - [ ] Rebuild (from scratch) quotest and run it locally
 - [ ] Check that contents of README.md, CONTRIBUTING.md, SECURITY.md are up-to-date
