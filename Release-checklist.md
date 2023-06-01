@@ -18,12 +18,10 @@ Actions:
   - [ ] Describe all notable fixes/enhancements/API breakage
 - [ ] `git commit && git push`, if not yet
 * Finalise the release at GitHub:
-  - [ ] Fill in the tag
-  - [ ] Publish release notes
+  - [ ] Fill in the tag (should be "N.M.L", NOT "N.M")
+  - [ ] Publish release notes (the title should be "###", not "Version ###")
 - [ ] Update the topic in #quotient
 - [ ] Post a TWIM update
 
 Post-check:
-- [ ] Open the release page in Incognito/Privacy mode; check:
-  - [ ] the version (should be "###", not "Version ###")
-  - [ ] the Git tag (should be "N.M.L", NOT "N.M")
+- [ ] Open the release page in Incognito/Privacy mode; check the version and the Git tag
