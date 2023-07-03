@@ -6,7 +6,7 @@ Pre-check:
   - [ ] in the repo
   - [ ] GitHub Actions: [![libQuotient:GHA](https://github.com/quotient-im/libQuotient/workflows/CI/badge.svg?branch=dev)](https://github.com/quotient-im/libQuotient/actions?query=branch%3Adev)
 - [ ] Check the version number in `CMakeLists.txt`
-- [ ] Rebuild (from scratch) quotest and run it locally
+- [ ] Rebuild (from scratch) all targets with GCC and check autotests+quotest
 * Check that the documentation is up to date
   - [ ] README.md
   - [ ] CONTRIBUTING.md
