@@ -16,6 +16,7 @@ Actions:
   - [ ] Describe all notable fixes/enhancements/API breakage
 - [ ] `git commit && git push`, if not yet
   - [ ] After an hour, check CI for the release branch
+  - [ ] Make sure the library version reported by CMake is correct
 - [ ] Publish release notes at GitHub (the title should be "###", not "Version ###")
 - [ ] Update the topic in #quotient
 - [ ] Post a TWIM update
