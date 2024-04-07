@@ -1,7 +1,7 @@
 Pre-check:
 - [ ] There are no pending issues in the Roadmap for this release (if there are, move them away or close them)
 - [ ] The repo is on the correct branch/commit
-- [ ] CI: [![libQuotient:GHA](https://github.com/quotient-im/libQuotient/workflows/CI/badge.svg?branch=dev)](https://github.com/quotient-im/libQuotient/actions?query=branch%3Adev)
+- [ ] CI: [![libQuotient:GHA](https://github.com/quotient-im/libQuotient/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/quotient-im/libQuotient/actions/workflows/ci.yml)
 - [ ] Rebuild (from scratch) all targets with GCC and check autotests+quotest
 
 Actions:
