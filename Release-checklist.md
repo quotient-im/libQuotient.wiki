@@ -15,8 +15,10 @@ Actions:
   - [ ] Thank all contributors whose commits landed in this release
   - [ ] Describe all notable fixes/enhancements/API breakage
 - [ ] `git commit && git push`, if not yet
-  - [ ] After an hour, check CI for the release branch
-  - [ ] Make sure the library version reported by CMake is correct
+  - [ ] After an hour, check CI for the release branch; if it failed, investigate and decide on a further action
+  - [ ] Open a PR, with "Closes" on the issue with the checklist
+  - [ ] After another hour :-\ check CI on the PR
+  - [ ] Merge the branch
 - [ ] Publish release notes at GitHub (the title should be "###", not "Version ###")
 - [ ] Update the topic in #quotient
 - [ ] Post a TWIM update
