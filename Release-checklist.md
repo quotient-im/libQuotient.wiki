@@ -10,6 +10,7 @@ Actions:
   - [ ] CONTRIBUTING.md
   - [ ] SECURITY.md
   - [ ] the version number in `CMakeLists.txt`
+    - [ ] set `PRE_STAGE` to an empty string
 - [ ] Go to the [Releases page](/quotient-im/libQuotient/releases) and make a draft for release notes:
   - [ ] Fill in the tag (should be "N.M.L", _not_ "N.M")
   - [ ] Thank all contributors whose commits landed in this release
